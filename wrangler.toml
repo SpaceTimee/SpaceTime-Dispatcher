@@ -1,0 +1,23 @@
+#:schema node_modules/wrangler/config-schema.json
+name = "spacetime-dispatcher"
+main = "src/index.ts"
+compatibility_date = "2026-07-24"
+
+routes = [
+  { pattern = "dispatcher.spacetimee.xyz", custom_domain = true }
+]
+
+[observability]
+[observability.logs]
+enabled = true
+head_sampling_rate = 1
+persist = true
+invocation_logs = true
+
+[observability.traces]
+enabled = true
+head_sampling_rate = 1
+persist = true
+
+[secrets]
+required = ["AFDIAN_USER_ID", "AFDIAN_API_TOKEN", "CLERK_SECRET_KEY"]
